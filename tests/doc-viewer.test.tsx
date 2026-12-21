@@ -324,9 +324,9 @@ describe("page settings set where they don't apply", () => {
     const callout = notice(host)!.querySelector<HTMLElement>("[data-react-fancy-callout]")!;
 
     expect(callout.getAttribute("role")).toBe("alert");
-    expect(callout.className).toContain("bg-amber-50");
-    expect(callout.className).toContain("dark:bg-amber-950/50");
-    expect(callout.className).toContain("dark:text-amber-100");
+    expect(callout.className).toContain("bg-[color:var(--fancy-p-warning-50,var(--color-amber-50))]");
+    expect(callout.className).toContain("dark:bg-[color:var(--fancy-p-warning-950,var(--color-amber-950))]/50");
+    expect(callout.className).toContain("dark:text-[color:var(--fancy-p-warning-100,var(--color-amber-100))]");
   });
 
   it("sits on the host's surface, not the always-light gutter, where its dark colours would wash out", () => {

@@ -25,7 +25,7 @@ export function DocFileView({ document, filename, frameProps }: DocFileViewProps
 
   // A reader that returned something else would otherwise draw a blank page.
   if (!doc || typeof doc !== "object" || !Array.isArray(doc.blocks)) {
-    return <Callout color="red">{filename ?? "This file"} did not read as a document.</Callout>;
+    return <Callout color="danger">{filename ?? "This file"} did not read as a document.</Callout>;
   }
 
   return <DocViewer doc={doc as Doc} frameProps={frameProps} />;

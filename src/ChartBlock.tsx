@@ -28,11 +28,13 @@ interface InnerProps {
 const ChartInner: ComponentType<InnerProps> = lazy(async () => {
   try {
     const mod: Record<string, unknown> = await import("@particle-academy/fancy-echarts");
-    const EChart = mod.EChart as ComponentType<{ option: unknown; style?: CSSProperties }> | undefined;
+    const EChart = mod.EChart as ComponentType<{ option: unknown; theme?: string; style?: CSSProperties }> | undefined;
     if (!EChart) return { default: Missing };
     (mod.registerAll as (() => void) | undefined)?.();
     return {
-      default: ({ option }: InnerProps) => <EChart option={option} style={{ width: "100%", height: "100%" }} />,
+      // A document looks the same wherever it is shown: with no theme, a chart
+      // would follow the host page's dark mode and its --fancy-* tokens.
+      default: ({ option }: InnerProps) => <EChart option={option} theme="default" style={{ width: "100%", height: "100%" }} />,
     };
   } catch {
     return { default: Missing };

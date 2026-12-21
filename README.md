@@ -25,7 +25,7 @@ with page numbers. It is the docx member of the Fancy file viewers, next to
 npm install @particle-academy/fancy-docs @particle-academy/react-fancy
 ```
 
-Peers: `react` and `react-dom` 19, `@particle-academy/react-fancy` `>=5.49.1 <7`.
+Peers: `react` and `react-dom` 19, `@particle-academy/react-fancy` `>=6.33.0 <7`.
 
 ## Show a document
 

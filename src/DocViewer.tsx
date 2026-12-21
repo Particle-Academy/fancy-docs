@@ -52,7 +52,7 @@ export function DocViewer({ doc, frame = true, frameProps, className }: DocViewe
   const sheets = asksForMixedLayout(doc) ? (
     <>
       <div data-fancy-docs-layout-notice="" style={{ padding: "16px 16px 0" }}>
-        <Callout color="amber">{LAYOUT_NOTICE}</Callout>
+        <Callout color="warning">{LAYOUT_NOTICE}</Callout>
       </div>
       {gutter}
     </>

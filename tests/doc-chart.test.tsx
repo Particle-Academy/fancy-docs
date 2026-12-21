@@ -13,7 +13,7 @@ import { DocViewer } from "../src";
  * page, which reads as "the agent made no chart".
  */
 
-const received: { option?: Record<string, unknown>; style?: Record<string, unknown> }[] = [];
+const received: { theme?: unknown; option?: Record<string, unknown>; style?: Record<string, unknown> }[] = [];
 vi.mock("@particle-academy/fancy-echarts", () => ({
   EChart: (props: { option?: Record<string, unknown>; style?: Record<string, unknown> }) => {
     received.push(props);
@@ -62,6 +62,12 @@ describe("chart blocks", () => {
     expect((last.option!.title as { text: string }).text).toBe("Revenue by quarter");
     const block = host.querySelector<HTMLElement>("[data-fancy-docs-block=chart]")!;
     expect(block.getAttribute("aria-label")).toBe("Revenue chart");
+  });
+
+  it("draws a document's chart in the default theme, whatever the page around it uses", async () => {
+    mount(<DocViewer frame={false} doc={{ blocks: [{ type: "chart", option }] as never }} />);
+    await settle();
+    expect(received.at(-1)!.theme).toBe("default");
   });
 
   it("sizes the chart as the block says, and spans the column by default", async () => {
