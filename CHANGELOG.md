@@ -9,6 +9,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **A document's page stays white with black text under any theme.** Since 0.5.0
+  a theme that set `--fancy-surface` or `--fancy-text` also recoloured the page,
+  while its tables, links and charts kept their own colours. If you relied on
+  that for text, set `color` on its runs; the paper is always white. With no
+  token set, nothing changes.
+
 ## [0.5.0] - 2026-12-21
 
 ### Security

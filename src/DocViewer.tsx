@@ -137,12 +137,13 @@ function PageSheet({ doc, page, blocks, number, total }: { doc: Doc; page: Page;
   const m = page.margins ?? {};
   const margin = (side: "top" | "right" | "bottom" | "left") => num(m[side]) ?? DEFAULTS.margin;
 
+  // The paper and its default ink are the document's, not the host's theme.
   const style: CSSProperties = {
     position: "relative",
     width: `${width}pt`,
     minHeight: `${height}pt`,
-    background: "var(--fancy-surface,#FFFFFF)",
-    color: "var(--fancy-text,#000000)",
+    background: "#FFFFFF",
+    color: "#000000",
     boxShadow: "0 1px 3px rgba(0,0,0,0.15)",
     fontFamily: fontStack(doc.defaultFont ?? DEFAULTS.font),
     fontSize: `${num(doc.defaultSize) ?? DEFAULTS.size}pt`,
