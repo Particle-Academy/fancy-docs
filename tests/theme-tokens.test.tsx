@@ -32,6 +32,31 @@ async function mount() {
 }
 afterEach(() => cleanup());
 
+/** What CSS computes for `value` when only `tokens` are set. jsdom does not substitute var(). */
+function resolve(value: string, tokens: Record<string, string> = {}): string {
+  const inner = /var\(\s*(--[\w-]+)\s*,([^()]*)\)/;
+  for (let m = inner.exec(value); m; m = inner.exec(value)) value = value.replace(m[0], tokens[m[1]!] ?? m[2]!.trim());
+  return value;
+}
+
+describe("the viewer around it", () => {
+  it("paints the colours it always did with no token, and the token when one is set", async () => {
+    const host = await mount();
+    const desk = host.querySelector<HTMLElement>("[data-fancy-docs-viewer]")!.getAttribute("style")!;
+    const box = [...host.querySelectorAll("div")].findLast((d) => d.textContent!.startsWith("Chart (install"))!.getAttribute("style")!;
+
+    expect(resolve(desk)).toMatch(/background: ?(#E5E7EB|rgb\(229, 231, 235\))/);
+    expect(resolve(box)).toMatch(/dashed (#9CA3AF|rgb\(156, 163, 175\))/);
+    expect(resolve(box)).toMatch(/color: ?(#6B7280|rgb\(107, 114, 128\))/);
+
+    expect(resolve(desk, { "--fancy-surface-muted": "MUTED" })).toMatch(/background: ?MUTED/);
+    expect(resolve(desk, { "--fancy-surface-muted": "MUTED", "--fancy-docs-desk": "DESK" })).toMatch(/background: ?DESK/);
+    const themed = resolve(box, { "--fancy-border-strong": "LINE", "--fancy-text-muted": "TEXT" });
+    expect(themed).toContain("dashed LINE");
+    expect(themed).toMatch(/color: ?TEXT/);
+  });
+});
+
 describe("the document", () => {
   it("keeps its own colours whatever the host's theme", async () => {
     const host = await mount();

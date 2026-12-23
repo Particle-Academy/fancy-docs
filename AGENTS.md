@@ -57,6 +57,10 @@ import { DocViewer } from "@particle-academy/fancy-docs";
 - `LAYOUT_NOTICE` is exported: the viewer shows a notice when a Doc sets page
   settings where they do not apply (a nested `page`, near-miss keys, `sections`).
 
+- **Theming:** set `--fancy-docs-desk` (falls back to `--fancy-surface-muted`) to
+  colour the desk behind the pages. The page itself never follows the theme: its
+  colours are the document's.
+
 ## Traps
 
 - **Charts need `@particle-academy/fancy-echarts`.** It is an optional peer;

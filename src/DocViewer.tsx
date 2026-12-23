@@ -39,7 +39,7 @@ export function DocViewer({ doc, frame = true, frameProps, className }: DocViewe
     <div
       data-fancy-docs-viewer=""
       className={className}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: 16, background: "#E5E7EB" }}
+      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: 16, background: "var(--fancy-docs-desk, var(--fancy-surface-muted, #E5E7EB))" }}
     >
       {pages.map((sheet, i) => (
         <PageSheet key={i} doc={doc} page={sheet.page} blocks={sheet.blocks} number={i + 1} total={total} />
@@ -47,7 +47,7 @@ export function DocViewer({ doc, frame = true, frameProps, className }: DocViewe
     </div>
   );
 
-  // Above the gutter, not in it: the gutter is always light, and the callout's
+  // Above the gutter, not in it: the gutter is light in dark mode too, and the callout's
   // dark colours are translucent, so its text would wash out there in dark mode.
   const sheets = asksForMixedLayout(doc) ? (
     <>

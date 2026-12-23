@@ -9,6 +9,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **The area around the page follows the kit's theme.** Set `--fancy-docs-desk`
+  (falls back to `--fancy-surface-muted`) to colour the desk behind the pages. The
+  box shown when no chart package is installed reads `--fancy-border-strong` and
+  `--fancy-text-muted`. With no token set, nothing changes.
+
 ### Fixed
 
 - **A document's page stays white with black text under any theme.** Since 0.5.0

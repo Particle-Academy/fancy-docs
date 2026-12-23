@@ -43,7 +43,7 @@ const ChartInner: ComponentType<InnerProps> = lazy(async () => {
 
 function Missing() {
   return (
-    <div style={{ display: "flex", height: "100%", alignItems: "center", justifyContent: "center", border: "0.5pt dashed #9CA3AF", color: "#6B7280", fontSize: "9pt" }}>
+    <div style={{ display: "flex", height: "100%", alignItems: "center", justifyContent: "center", border: "0.5pt dashed var(--fancy-border-strong, #9CA3AF)", color: "var(--fancy-text-muted, #6B7280)", fontSize: "9pt" }}>
       Chart (install @particle-academy/fancy-echarts to draw it)
     </div>
   );

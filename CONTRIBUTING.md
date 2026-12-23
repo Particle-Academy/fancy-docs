@@ -19,12 +19,16 @@ envelope's `RULES.md`; this file is about this repo's code.
   the page in force there: a `pageBreak` carrying `page` changes it from there on.
 - `src/layout-notice.ts` — whether a Doc sets page settings where they don't apply
   (a nested `page`, near-miss keys, `sections`), and the notice's words. The notice
-  sits above the gutter, never in it: the gutter is always light.
+  sits above the gutter, never in it: the gutter is light in dark mode too.
 - `src/DocFileView.tsx` — the `registerOfficeViewer` adapter for fancy-code.
   Its props match fancy-code's `OfficeViewerProps` WITHOUT importing them.
 
 ## Invariants
 
+- **The page is the document's; only what is around it follows the host's theme.**
+  Paper, default ink, links, table borders, code fill and the Office chart palette
+  are fixed, as in Word. The desk behind the page and the chart placeholder read
+  `--fancy-*` tokens.
 - **Points stay points.** The model's unit is the point; CSS has `pt`. Do not
   convert to px except for the frame's logical width.
 - **Word's single line is ~1.2 em** (`SINGLE_LINE`). A document's `lineHeight`
